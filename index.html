@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="Presentasi interaktif Persamaan Gas: hukum Boyle, Charles, Gay-Lussac, Avogadro, gas ideal, simulasi partikel, kalkulator gas, 10 contoh soal, dan kuis.">
+<title>PersamaanGas_50426617_Muhammad_Fathurrahmansyah — Presentasi Interaktif Persamaan Gas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Ikon SVG (tanpa dependensi eksternal) -->
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3.2 4.5 4.8 4.5 9a4.5 4.5 0 0 1-9 0c0-1.8.7-3 1.6-4.2.4 1.3 1.1 2 2 2.4C11.4 8.6 12.4 5.8 12 3Z"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h6a2.5 2.5 0 1 1-2.5 2.5"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.5 18a8.5 8.5 0 1 1 15 0"/><path d="M12 14l4-4"/><circle cx="12" cy="14" r="1.4"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><rect x="8" y="8" width="8" height="8" rx="1.5"/></symbol>
+  <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M10 14.5V5a2 2 0 1 1 4 0v9.5a4 4 0 1 1-4 0Z"/><path d="M12 9v7"/></symbol>
+  <symbol id="i-moles" viewBox="0 0 24 24"><circle cx="8" cy="8" r="2"/><circle cx="16" cy="9" r="2"/><circle cx="10" cy="16" r="2"/><circle cx="17" cy="16" r="1.5"/></symbol>
+  <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9" ry="4"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(120 12 12)"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.2 8.6A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-3.4L14 9V3"/><path d="M7.8 15h8.4"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M8.5 14.5a6 6 0 1 1 7 0c-.9.7-1.5 1.6-1.5 2.5h-4c0-.9-.6-1.8-1.5-2.5Z"/></symbol>
+  <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l11-11-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.9 2.9 0 1 1 4.5 2.4c-1 .7-1.8 1.2-1.8 2.6"/><path d="M12 17.5h.01"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10.5a3.8 3.8 0 0 1-.5 7.5H7Z"/></symbol>
+  <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 4 4l.5 3.2a2.4 2.4 0 0 1-4.3 1.7L15.5 15h-7l-1.7 1.9a2.4 2.4 0 0 1-4.3-1.7L3 12a4 4 0 0 1 4-4Z"/><path d="M8 10v4M6 12h4M15.5 11h.01M17.5 13h.01"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="m7 15 3.5-4 3 2.5L18 8"/></symbol>
+  <symbol id="i-balloon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6c0 4 4.5 7.5 6 8.5 1.5-1 6-4.5 6-8.5a6 6 0 0 0-6-6Z"/><path d="M12 17.5V21M10 21h4"/></symbol>
+  <symbol id="i-cylinder" viewBox="0 0 24 24"><rect x="8" y="7" width="8" height="14" rx="2"/><path d="M10 7V4h4v3M12 3v1M10 11h4"/></symbol>
+  <symbol id="i-pot" viewBox="0 0 24 24"><path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-6ZM2 10h20M8 7c0-1.5 1-2 1-3M12 7c0-1.5 1-2 1-3M16 7c0-1.5 1-2 1-3"/></symbol>
+</svg>
+
+<div class="bg-decor" aria-hidden="true">
+  <span class="bg-grid"></span>
+  <span class="bg-blob blob-a"></span>
+  <span class="bg-blob blob-b"></span>
+  <span class="bg-blob blob-c"></span>
+</div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#menu" data-nav="menu" aria-label="GasLab — kembali ke menu utama">
+    <span class="brand-mark"><svg class="icon"><use href="#i-atom"/></svg></span>
+    <span class="brand-text"><strong>GasLab</strong><small>Persamaan Gas Interaktif</small></span>
+  </a>
+  <div class="topbar-progress" aria-hidden="true" title="Progres eksplorasi: bagian yang sudah kamu buka">
+    <span class="topbar-section" id="topbarSection">Menu Utama</span>
+    <div class="progress-track"><span id="topbarBar"></span></div>
+    <span class="topbar-count" id="topbarCount">0/6</span>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn btn-ghost btn-sm" id="btnMenu" type="button" data-nav="menu">
+      <svg class="icon"><use href="#i-menu"/></svg><span>Daftar Isi</span>
+    </button>
+    <button class="icon-btn" id="btnFullscreen" type="button" aria-label="Masuk layar penuh" title="Layar penuh">
+      <svg class="icon"><use href="#i-fullscreen"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="app-main" id="appMain">
+
+  <!-- ================= MENU UTAMA ================= -->
+  <section class="view view-home active" id="view-home" data-view="home">
+    <div class="home-wrap">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span> MEDIA PEMBELAJARAN INTERAKTIF · FISIKA DASAR</p>
+          <h1>Persamaan <span class="grad-text">Gas</span></h1>
+          <p class="hero-lead">Dari hukum Boyle sampai simulasi partikel: pahami bagaimana <b>tekanan</b>, <b>volume</b>, <b>suhu</b>, dan <b>jumlah zat</b> saling terhubung—lalu coba sendiri.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" type="button" data-nav="pendahuluan">Mulai Presentasi <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+            <button class="btn btn-ghost" type="button" data-nav="simulasi"><svg class="icon"><use href="#i-play"/></svg> Langsung ke Simulasi</button>
+          </div>
+          <div class="hero-id">
+            <div class="hero-id-main">
+              <div><small>Disusun oleh</small><strong data-profile="nama">Muhammad Fathurrahmansyah</strong></div>
+              <span class="id-sep"></span>
+              <div><small>NPM</small><strong data-profile="nim">50426617</strong></div>
+              <span class="id-sep"></span>
+              <div><small>Kelas</small><strong data-profile="kelas">1IA01</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-glow"></div>
+          <span class="formula-chip chip-1">PV = nRT</span>
+          <span class="formula-chip chip-2">P₁V₁ = P₂V₂</span>
+          <span class="formula-chip chip-3">V ∝ T</span>
+          <div class="hero-lab">
+            <div class="hero-lab-top">
+              <span class="live-pill"><i></i> gas lab</span>
+              <span class="hero-lab-metric"><small>P</small> 1,23 atm</span>
+            </div>
+            <div class="hero-chamber">
+              <div class="hero-piston"></div>
+              <div class="hero-particles" id="heroParticles"></div>
+            </div>
+            <div class="hero-lab-bottom">
+              <span><small>V</small> 20,0 L</span>
+              <span><small>T</small> 300 K</span>
+              <span><small>n</small> 1,0 mol</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-head">
+        <div><p class="eyebrow">DAFTAR ISI</p><h2>Enam bagian, satu alur belajar.</h2></div>
+        <p class="menu-hint"><svg class="icon"><use href="#i-info"/></svg><span>Klik kartu untuk masuk. Gunakan tombol <b>Daftar Isi</b> kapan saja untuk kembali ke halaman ini.</span></p>
+      </div>
+
+      <div class="menu-grid">
+        <a class="menu-card accent-cyan" href="#pendahuluan" data-nav="pendahuluan">
+          <div class="menu-card-top"><span class="menu-num">01</span><span class="icon-box"><svg class="icon"><use href="#i-book"/></svg></span></div>
+          <h3>Pendahuluan</h3>
+          <p>Fenomena gas sehari-hari, empat ilmuwan di balik hukumnya, dan tujuan pembelajaran.</p>
+          <div class="menu-foot"><span>4 topik pembuka</span><span class="menu-arrow"><svg class="icon"><use href="#i-arrow-right"/></svg></span></div>
+        </a>
+        <a class="menu-card accent-blue" href="#teori" data-nav="teori">
+          <div class="menu-card-top"><span class="menu-num">02</span><span class="icon-box"><svg class="icon"><use href="#i-atom"/></svg></span></div>
+          <h3>Teori</h3>
+          <p>Besaran &amp; satuan, lima hukum gas, gas ideal, hingga gas nyata—lengkap dengan grafik.</p>
+          <div class="menu-foot"><span>7 topik · 4 grafik</span><span class="menu-arrow"><svg class="icon"><use href="#i-arrow-right"/></svg></span></div>
+        </a>
+        <a class="menu-card accent-amber" href="#simulasi" data-nav="simulasi">
+          <div class="menu-card-top"><span class="menu-num">03</span><span class="icon-box"><svg class="icon"><use href="#i-flask"/></svg></span></div>
+          <h3>Simulasi</h3>
+          <p>Lab partikel buatan sendiri, kalkulator gas lima mode, dan simulasi PhET.</p>
+          <div class="menu-foot"><span>3 mode interaktif</span><span class="menu-arrow"><svg class="icon"><use href="#i-arrow-right"/></svg></span></div>
+        </a>
+        <a class="menu-card accent-coral" href="#contoh" data-nav="contoh">
+          <div class="menu-card-top"><span class="menu-num">04</span><span class="icon-box"><svg class="icon"><use href="#i-calc"/></svg></span></div>
+          <h3>Contoh Soal</h3>
+          <p>10 soal orisinal dengan pembahasan langkah demi langkah yang bisa dibuka satu per satu.</p>
+          <div class="menu-foot"><span>7 jenis soal</span><span class="menu-arrow"><svg class="icon"><use href="#i-arrow-right"/></svg></span></div>
+        </a>
+        <a class="menu-card accent-teal" href="#kuis" data-nav="kuis">
+          <div class="menu-card-top"><span class="menu-num">05</span><span class="icon-box"><svg class="icon"><use href="#i-quiz"/></svg></span></div>
+          <h3>Kuis</h3>
+          <p>9 pertanyaan konsep dan hitungan dengan umpan balik instan serta skor otomatis.</p>
+          <div class="menu-foot"><span>Umpan balik instan</span><span class="menu-arrow"><svg class="icon"><use href="#i-arrow-right"/></svg></span></div>
+        </a>
+        <a class="menu-card accent-violet" href="#kesimpulan" data-nav="kesimpulan">
+          <div class="menu-card-top"><span class="menu-num">06</span><span class="icon-box"><svg class="icon"><use href="#i-target"/></svg></span></div>
+          <h3>Kesimpulan</h3>
+          <p>Tabel ringkasan rumus, kaitan dengan Informatika, dan daftar pustaka.</p>
+          <div class="menu-foot"><span>Rangkuman akhir</span><span class="menu-arrow"><svg class="icon"><use href="#i-arrow-right"/></svg></span></div>
+        </a>
+      </div>
+
+      <footer class="home-foot">
+        <span>Dibuat dengan HTML, CSS &amp; JavaScript—tanpa Microsoft PowerPoint.</span>
+        <span>Judul pengumpulan: <b data-submission-title>PersamaanGas_50426617_Muhammad_Fathurrahmansyah</b></span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ================= 01 PENDAHULUAN ================= -->
+  <section class="view" id="view-pendahuluan" data-view="pendahuluan" hidden>
+    <div class="container">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow"><span class="sec-num">01</span> PENDAHULUAN</p>
+          <h2>Gas ada di sekitar kita—dan perilakunya bisa diprediksi.</h2>
+          <p class="lede">Mulai dari fenomena yang kita temui setiap hari, kenali ilmuwan di balik hukum gas, lalu pahami apa yang akan kamu kuasai setelah presentasi ini.</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="#menu" data-nav="menu"><svg class="icon"><use href="#i-home"/></svg> Kembali ke Menu</a>
+      </header>
+
+      <div class="intro-card card">
+        <div class="intro-copy">
+          <p class="eyebrow">HALAMAN JUDUL</p>
+          <h3 class="intro-title">Persamaan <span class="grad-text">Gas</span></h3>
+          <p>Menghubungkan tekanan, volume, suhu, dan jumlah zat—kemudian mengujinya melalui simulasi digital.</p>
+          <div class="identity-grid">
+            <div><small>Nama</small><strong data-profile="nama">Muhammad Fathurrahmansyah</strong></div>
+            <div><small>NPM</small><strong data-profile="nim">50426617</strong></div>
+            <div><small>Kelas</small><strong data-profile="kelas">1IA01</strong></div>
+          </div>
+        </div>
+        <div class="intro-visual" aria-hidden="true">
+          <div class="intro-orbit">
+            <span class="orbit-chip oc1 accent-amber">P <small>tekanan</small></span>
+            <span class="orbit-chip oc2 accent-amber">V <small>volume</small></span>
+            <span class="orbit-chip oc3 accent-coral">T <small>suhu</small></span>
+            <span class="orbit-chip oc4 accent-teal">n <small>mol</small></span>
+            <span class="orbit-center">PV = nRT</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-head">
+          <span class="icon-box accent-amber"><svg class="icon"><use href="#i-wind"/></svg></span>
+          <div><p class="eyebrow">LATAR BELAKANG</p><h3>Gas dalam kehidupan sehari-hari</h3></div>
+        </div>
+        <div class="phenom-grid">
+          <article class="phenom-card accent-amber">
+            <div class="phenom-top"><span class="icon-box"><svg class="icon"><use href="#i-gauge"/></svg></span><span class="tag">Hukum Gay-Lussac</span></div>
+            <h4>Ban kendaraan</h4>
+            <p>Saat mobil melaju, gesekan dengan jalan menghangatkan udara di dalam ban. Suhu naik, partikel bergerak lebih cepat, dan tekanan ikut naik karena volume ban hampir tetap.</p>
+            <div class="phenom-fact">T ↑ → P ↑ <small>volume dianggap tetap</small></div>
+          </article>
+          <article class="phenom-card accent-coral">
+            <div class="phenom-top"><span class="icon-box"><svg class="icon"><use href="#i-balloon"/></svg></span><span class="tag">Hukum Charles</span></div>
+            <h4>Balon udara</h4>
+            <p>Udara di dalam balon dipanaskan dengan pembakar. Gas memuai, volumenya bertambah, massa jenisnya menurun, sehingga balon dapat terangkat.</p>
+            <div class="phenom-fact">T ↑ → V ↑ <small>tekanan dianggap tetap</small></div>
+          </article>
+          <article class="phenom-card accent-blue">
+            <div class="phenom-top"><span class="icon-box"><svg class="icon"><use href="#i-cylinder"/></svg></span><span class="tag">Gas ideal &amp; gas nyata</span></div>
+            <h4>Tabung gas LPG</h4>
+            <p>Gas dimampatkan ke dalam ruang kecil sehingga tekanannya tinggi. Karena itu tabung LPG dibuat tebal dan kuat—dan gas nyata di dalamnya bisa mengembun menjadi cairan.</p>
+            <div class="phenom-fact">V ↓ → P ↑ <small>jumlah gas tetap</small></div>
+          </article>
+          <article class="phenom-card accent-violet">
+            <div class="phenom-top"><span class="icon-box"><svg class="icon"><use href="#i-pot"/></svg></span><span class="tag">Hukum Gay-Lussac</span></div>
+            <h4>Panci presto</h4>
+            <p>Uap air tertahan di dalam panci tertutup. Suhu melampaui 100°C dan tekanan uap meningkat, sehingga makanan lebih cepat matang.</p>
+            <div class="phenom-fact">T ↑ → P ↑ <small>volume uap relatif tetap</small></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-head">
+          <span class="icon-box accent-cyan"><svg class="icon"><use href="#i-clock"/></svg></span>
+          <div><p class="eyebrow">SEJARAH SINGKAT</p><h3>Empat ilmuwan di balik hukum gas</h3></div>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item accent-cyan">
+            <span class="tl-year">1662</span>
+            <h4>Robert Boyle</h4>
+            <span class="tl-role">Fisikawan &amp; kimiawan Irlandia</span>
+            <span class="tl-law">Hukum Boyle</span>
+            <p>Meneliti hubungan tekanan dan volume gas pada suhu tetap: saat volume diperkecil, tekanan membesar.</p>
+          </article>
+          <article class="timeline-item accent-amber">
+            <span class="tl-year">1787</span>
+            <h4>Jacques Charles</h4>
+            <span class="tl-role">Fisikawan Prancis</span>
+            <span class="tl-law">Hukum Charles</span>
+            <p>Mengamati bahwa volume gas bertambah seiring naiknya suhu pada tekanan tetap. Ia juga perintis penerbangan balon hidrogen.</p>
+          </article>
+          <article class="timeline-item accent-coral">
+            <span class="tl-year">1802</span>
+            <h4>Joseph Gay-Lussac</h4>
+            <span class="tl-role">Kimiawan &amp; fisikawan Prancis</span>
+            <span class="tl-law">Hukum Gay-Lussac</span>
+            <p>Menemukan hubungan tekanan–suhu gas pada volume tetap, sekaligus mempublikasikan hasil penelitian Charles.</p>
+          </article>
+          <article class="timeline-item accent-violet">
+            <span class="tl-year">1811</span>
+            <h4>Amedeo Avogadro</h4>
+            <span class="tl-role">Ilmuwan Italia</span>
+            <span class="tl-law">Hipotesis Avogadro</span>
+            <p>Menyatakan bahwa pada suhu dan tekanan sama, volume gas sebanding dengan jumlah partikelnya.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-head">
+          <span class="icon-box accent-teal"><svg class="icon"><use href="#i-target"/></svg></span>
+          <div><p class="eyebrow">TUJUAN PEMBELAJARAN</p><h3>Setelah presentasi ini, kamu akan mampu…</h3></div>
+        </div>
+        <div class="goal-card card">
+          <div class="goal-item"><span class="goal-check"><svg class="icon"><use href="#i-check"/></svg></span><p>Menjelaskan makna <b>tekanan, volume, suhu, dan jumlah mol</b> beserta satuannya.</p></div>
+          <div class="goal-item"><span class="goal-check"><svg class="icon"><use href="#i-check"/></svg></span><p>Mengonversi satuan <b>°C → K</b>, <b>atm ↔ Pa ↔ mmHg</b>, dan <b>L ↔ m³</b> dengan tepat.</p></div>
+          <div class="goal-item"><span class="goal-check"><svg class="icon"><use href="#i-check"/></svg></span><p>Menerapkan <b>hukum Boyle, Charles, Gay-Lussac, hukum gabungan, dan gas ideal</b> pada soal.</p></div>
+          <div class="goal-item"><span class="goal-check"><svg class="icon"><use href="#i-check"/></svg></span><p>Menganalisis perilaku gas melalui <b>simulasi interaktif</b> serta membedakan gas ideal dan gas nyata.</p></div>
+          <div class="goal-item"><span class="goal-check"><svg class="icon"><use href="#i-check"/></svg></span><p>Mengaitkan konsep gas dengan penerapan nyata di bidang <b>Informatika</b>.</p></div>
+        </div>
+      </div>
+
+      <div class="cta-strip card">
+        <div><h3>Siap masuk ke rumus?</h3><p>Bagian berikutnya membedah tujuh topik teori dengan bahasa yang ringkas dan grafik yang jelas.</p></div>
+        <button class="btn btn-primary" type="button" data-nav="teori">Lanjut ke Teori <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+      </div>
+
+      <nav class="view-nav" aria-label="Navigasi bagian">
+        <a class="nav-btn" href="#menu" data-nav="menu"><svg class="icon"><use href="#i-arrow-left"/></svg><span><small>Sebelumnya</small><b>Menu Utama</b></span></a>
+        <a class="nav-btn nav-menu" href="#menu" data-nav="menu"><svg class="icon"><use href="#i-home"/></svg><span><small>Kembali ke</small><b>Daftar Isi</b></span></a>
+        <a class="nav-btn nav-next" href="#teori" data-nav="teori"><span><small>Berikutnya</small><b>Teori</b></span><svg class="icon"><use href="#i-arrow-right"/></svg></a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ================= 02 TEORI ================= -->
+  <section class="view" id="view-teori" data-view="teori" hidden>
+    <div class="container">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow"><span class="sec-num">02</span> TEORI</p>
+          <h2>Tujuh topik, satu benang merah: <span class="grad-text">PV = nRT</span>.</h2>
+          <p class="lede">Pilih topik di bawah. Setiap hukum dilengkapi rumus, syarat, dan grafik agar hubungan antarbesaran mudah terlihat.</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="#menu" data-nav="menu"><svg class="icon"><use href="#i-home"/></svg> Kembali ke Menu</a>
+      </header>
+
+      <div class="tabbar theory-tabs" role="tablist" aria-label="Topik teori">
+        <button class="tab active" role="tab" aria-selected="true" id="ttab-besaran" aria-controls="tpane-besaran" data-theory-tab="besaran"><span class="tab-index">01</span> Besaran &amp; Satuan</button>
+        <button class="tab" role="tab" aria-selected="false" id="ttab-boyle" aria-controls="tpane-boyle" data-theory-tab="boyle" tabindex="-1"><span class="tab-index">02</span> Hukum Boyle</button>
+        <button class="tab" role="tab" aria-selected="false" id="ttab-charles" aria-controls="tpane-charles" data-theory-tab="charles" tabindex="-1"><span class="tab-index">03</span> Hukum Charles</button>
+        <button class="tab" role="tab" aria-selected="false" id="ttab-gaylussac" aria-controls="tpane-gaylussac" data-theory-tab="gaylussac" tabindex="-1"><span class="tab-index">04</span> Gay-Lussac</button>
+        <button class="tab" role="tab" aria-selected="false" id="ttab-gabungan" aria-controls="tpane-gabungan" data-theory-tab="gabungan" tabindex="-1"><span class="tab-index">05</span> Gas Gabungan</button>
+        <button class="tab" role="tab" aria-selected="false" id="ttab-ideal" aria-controls="tpane-ideal" data-theory-tab="ideal" tabindex="-1"><span class="tab-index">06</span> Avogadro &amp; Ideal</button>
+        <button class="tab" role="tab" aria-selected="false" id="ttab-nyata" aria-controls="tpane-nyata" data-theory-tab="nyata" tabindex="-1"><span class="tab-index">07</span> Ideal vs Nyata</button>
+      </div>
+
+      <div class="theory-panels">
+        <!-- 1. BESARAN -->
+        <article class="theory-panel active" id="tpane-besaran" data-theory-panel="besaran" role="tabpanel" aria-labelledby="ttab-besaran">
+          <div class="panel-heading">
+            <p class="eyebrow">FONDASI</p>
+            <h3>Empat besaran yang selalu hadir dalam soal gas</h3>
+            <p>Kuasai besaran dan satuannya, maka setengah persoalan gas sudah beres. Perhatikan bahwa suhu dalam hukum gas selalu memakai <b>kelvin</b>.</p>
+          </div>
+          <div class="quantity-grid">
+            <div class="quantity-card accent-amber">
+              <div class="q-top"><span class="q-symbol">P</span><span class="icon-box"><svg class="icon"><use href="#i-gauge"/></svg></span></div>
+              <h4>Tekanan</h4>
+              <p>Gaya yang diberikan partikel gas per satuan luas dinding wadah.</p>
+              <div class="q-units"><span>SI: <b>pascal (Pa)</b></span><span>Umum: atm, mmHg, kPa</span></div>
+            </div>
+            <div class="quantity-card accent-blue">
+              <div class="q-top"><span class="q-symbol">V</span><span class="icon-box"><svg class="icon"><use href="#i-volume"/></svg></span></div>
+              <h4>Volume</h4>
+              <p>Besar ruang yang ditempati gas—biasanya sama dengan volume wadah.</p>
+              <div class="q-units"><span>SI: <b>meter kubik (m³)</b></span><span>Umum: liter (L), mL</span></div>
+            </div>
+            <div class="quantity-card accent-coral">
+              <div class="q-top"><span class="q-symbol">T</span><span class="icon-box"><svg class="icon"><use href="#i-thermo"/></svg></span></div>
+              <h4>Suhu</h4>
+              <p>Ukuran panas-dingin gas; menentukan kecepatan gerak partikel.</p>
+              <div class="q-units"><span>SI: <b>kelvin (K)</b></span><span>Sehari-hari: °C</span></div>
+            </div>
+            <div class="quantity-card accent-teal">
+              <div class="q-top"><span class="q-symbol">n</span><span class="icon-box"><svg class="icon"><use href="#i-moles"/></svg></span></div>
+              <h4>Jumlah zat</h4>
+              <p>Banyaknya partikel gas yang dinyatakan dalam satuan mol.</p>
+              <div class="q-units"><span>Satuan: <b>mol</b></span><span>1 mol = 6,022 × 10²³ partikel</span></div>
+            </div>
+          </div>
+          <div class="conversion-grid">
+            <div class="conversion-card accent-coral">
+              <h4><svg class="icon"><use href="#i-thermo"/></svg> Suhu: °C → K</h4>
+              <div class="conv-formula">T(K) = t(°C) + 273</div>
+              <p class="conv-note">Gunakan 273,15 untuk hasil yang lebih teliti. 0 K adalah nol mutlak.</p>
+              <details class="micro-details"><summary>Lihat contoh</summary><p>27°C = 27 + 273 = <b>300 K</b> &nbsp;·&nbsp; 127°C = 127 + 273 = <b>400 K</b></p></details>
+            </div>
+            <div class="conversion-card accent-amber">
+              <h4><svg class="icon"><use href="#i-gauge"/></svg> Tekanan</h4>
+              <div class="conv-formula">1 atm = 760 mmHg = 101.325 Pa<br>1 atm = 101,325 kPa = 1,01325 bar</div>
+              <p class="conv-note">1 mmHg = 1 torr. Satuan SI tekanan adalah pascal (1 Pa = 1 N/m²).</p>
+              <details class="micro-details"><summary>Lihat contoh</summary><p>2,5 atm = 2,5 × 760 = <b>1.900 mmHg</b> = 2,5 × 101.325 = <b>253.312,5 Pa</b>.</p></details>
+            </div>
+            <div class="conversion-card accent-blue">
+              <h4><svg class="icon"><use href="#i-volume"/></svg> Volume</h4>
+              <div class="conv-formula">1 L = 1 dm³ = 10⁻³ m³<br>1 mL = 1 cm³ = 10⁻⁶ m³</div>
+              <p class="conv-note">1 m³ = 1.000 L = 1.000.000 mL. Liter sering dipakai bersama R = 0,082.</p>
+              <details class="micro-details"><summary>Lihat contoh</summary><p>8 L = 8 × 10⁻³ m³ = <b>0,008 m³</b> = <b>8.000 mL</b>.</p></details>
+            </div>
+          </div>
+          <div class="tip-box"><svg class="icon"><use href="#i-bulb"/></svg><div><b>Kesalahan paling umum:</b> memasukkan suhu dalam °C langsung ke perbandingan. Ubah dulu ke kelvin! Contoh: 27°C bukan 27 K, melainkan 300 K.</div></div>
+        </article>
+
+        <!-- 2. BOYLE -->
+        <article class="theory-panel" id="tpane-boyle" data-theory-panel="boyle" role="tabpanel" aria-labelledby="ttab-boyle" hidden>
+          <div class="theory-grid">
+            <div class="theory-copy">
+              <span class="law-badge accent-cyan">Hukum Boyle · 1662</span>
+              <h3>Pada suhu tetap, tekanan dan volume berbanding terbalik.</h3>
+              <p>Bayangkan udara di dalam suntikan yang ujungnya ditutup. Saat piston ditekan, volume udara mengecil dan tekanan yang menahan piston terasa makin besar. Hasil kali tekanan dan volume selalu tetap.</p>
+              <div class="formula-card accent-cyan"><small>Rumus</small><div class="formula-main">P₁V₁ = P₂V₂ <span class="formula-alt">atau PV = k</span></div></div>
+              <ul class="check-list">
+                <li><b>Syarat:</b> suhu (T) dan jumlah gas (n) tetap.</li>
+                <li><b>Hubungan:</b> P berbanding terbalik dengan V. Jika V menjadi 2 kali, P menjadi ½ kali.</li>
+                <li><b>Satuan:</b> P dan V boleh memakai satuan apa pun asalkan konsisten di kedua keadaan.</li>
+              </ul>
+              <div class="tip-box"><svg class="icon"><use href="#i-bulb"/></svg><div><b>Analogi cepat:</b> menekan balon berisi udara—semakin kecil ruangnya, semakin kuat udara mendorong ke luar.</div></div>
+            </div>
+            <figure class="chart-card accent-cyan">
+              <div class="chart-head"><span class="chart-title">Grafik P–V</span><span class="chart-legend"><i></i> PV = konstan</span></div>
+              <svg viewBox="0 0 480 320" role="img" aria-label="Grafik P terhadap V berbentuk hiperbola. Titik A pada 2 liter dan 4,5 atm, titik B pada 4,5 liter dan 2 atm. Hasil kali PV keduanya 9 atm liter.">
+                <defs><linearGradient id="boyleArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ddcf2" stop-opacity=".26"/><stop offset="1" stop-color="#4ddcf2" stop-opacity="0"/></linearGradient></defs>
+                <g class="chart-grid-line"><path d="M138.4 28V264M189.3 28V264M240.3 28V264M291.2 28V264M342.1 28V264M393.1 28V264M62 208.5H444M62 152.9H444M62 97.4H444M62 41.9H444M62 222.5H444"/></g>
+                <path class="chart-axis" d="M62 28V264H444"/>
+                <path class="chart-area" fill="url(#boyleArea)" d="M97.6 55.8L112.9 97.4L138.4 139.1L163.9 164.1L189.3 180.7L214.8 192.6L240.3 201.5L265.7 208.5L291.2 214L342.1 222.4L393.1 228.3L444 232.8V264H97.6Z"/>
+                <path class="chart-line" d="M97.6 55.8L112.9 97.4L138.4 139.1L163.9 164.1L189.3 180.7L214.8 192.6L240.3 201.5L265.7 208.5L291.2 214L342.1 222.4L393.1 228.3L444 232.8"/>
+                <g class="chart-dash"><path d="M138.4 139.1V264M62 139.1H138.4M265.7 208.5V264M62 208.5H265.7"/></g>
+                <g class="chart-tick" text-anchor="middle"><text x="138.4" y="284">2</text><text x="240.3" y="284">4</text><text x="342.1" y="284">6</text><text x="444" y="284">8</text></g>
+                <g class="chart-tick" text-anchor="end"><text x="52" y="212.5">2</text><text x="52" y="156.9">4</text><text x="52" y="101.4">6</text><text x="52" y="45.9">8</text></g>
+                <text class="chart-axis-label" x="16" y="22">P (atm)</text>
+                <text class="chart-axis-label" x="444" y="300" text-anchor="end">V (L)</text>
+                <circle class="chart-dot" cx="138.4" cy="139.1" r="5"/><circle class="chart-dot" cx="265.7" cy="208.5" r="5"/>
+                <text class="chart-dot-label" x="148" y="132">A (2 L; 4,5 atm)</text>
+                <text class="chart-dot-label" x="276" y="223">B (4,5 L; 2 atm)</text>
+                <text class="chart-note" x="300" y="78">V diperkecil → P naik</text>
+              </svg>
+              <figcaption>Kurva P–V berbentuk <b>hiperbola</b>. Di titik A: 2 × 4,5 = 9; di titik B: 4,5 × 2 = 9. Hasil kali PV selalu sama.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- 3. CHARLES -->
+        <article class="theory-panel" id="tpane-charles" data-theory-panel="charles" role="tabpanel" aria-labelledby="ttab-charles" hidden>
+          <div class="theory-grid">
+            <div class="theory-copy">
+              <span class="law-badge accent-amber">Hukum Charles · 1787</span>
+              <h3>Pada tekanan tetap, volume sebanding dengan suhu mutlak.</h3>
+              <p>Udara di dalam balon yang dipanaskan akan memuai. Sebaliknya, balon yang dimasukkan ke lemari es akan mengempis. Selama tekanan dan jumlah gas tetap, volume berubah sebanding dengan suhu kelvin.</p>
+              <div class="formula-card accent-amber"><small>Rumus</small><div class="formula-main"><span class="frac"><span>V₁</span><span>T₁</span></span> = <span class="frac"><span>V₂</span><span>T₂</span></span> <span class="formula-alt">atau V/T = k</span></div></div>
+              <ul class="check-list">
+                <li><b>Syarat:</b> tekanan (P) dan jumlah gas (n) tetap.</li>
+                <li><b>Hubungan:</b> V berbanding lurus dengan T. Jika T menjadi 2 kali, V menjadi 2 kali.</li>
+                <li><b>Satuan:</b> T wajib dalam kelvin; V boleh L atau m³ asalkan konsisten.</li>
+              </ul>
+              <div class="tip-box"><svg class="icon"><use href="#i-bulb"/></svg><div><b>Perhatikan grafiknya:</b> V–T berbentuk garis lurus yang bila diperpanjang melewati titik asal (0 K), bukan titik 0°C.</div></div>
+            </div>
+            <figure class="chart-card accent-amber">
+              <div class="chart-head"><span class="chart-title">Grafik V–T</span><span class="chart-legend"><i></i> V ∝ T</span></div>
+              <svg viewBox="0 0 480 320" role="img" aria-label="Grafik volume terhadap suhu mutlak berupa garis lurus melalui titik asal. Titik A pada 300 kelvin dan 2,4 liter, titik B pada 450 kelvin dan 3,6 liter.">
+                <defs><linearGradient id="charlesArea" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffc25a" stop-opacity=".02"/><stop offset="1" stop-color="#ffc25a" stop-opacity=".2"/></linearGradient></defs>
+                <g class="chart-grid-line"><path d="M138.4 28V264M214.8 28V264M291.2 28V264M367.6 28V264M444 28V264M62 205H444M62 146H444M62 87H444M62 28H444"/></g>
+                <path fill="url(#charlesArea)" d="M62 264L444 28V264Z"/>
+                <path class="chart-axis" d="M62 28V264H444"/>
+                <path class="chart-line" d="M62 264L444 28"/>
+                <g class="chart-dash"><path d="M291.2 122.4V264M62 122.4H291.2M405.8 51.6V264M62 51.6H405.8"/></g>
+                <g class="chart-tick" text-anchor="middle"><text x="138.4" y="284">100</text><text x="214.8" y="284">200</text><text x="291.2" y="284">300</text><text x="367.6" y="284">400</text><text x="444" y="284">500</text></g>
+                <g class="chart-tick" text-anchor="end"><text x="52" y="209">1</text><text x="52" y="150">2</text><text x="52" y="91">3</text><text x="52" y="32">4</text></g>
+                <text class="chart-axis-label" x="16" y="22">V (L)</text>
+                <text class="chart-axis-label" x="444" y="300" text-anchor="end">T (K)</text>
+                <text class="chart-note" x="76" y="248">titik asal (0 K)</text>
+                <circle class="chart-dot" cx="291.2" cy="122.4" r="5"/><circle class="chart-dot" cx="405.8" cy="51.6" r="5"/>
+                <text class="chart-dot-label" x="205" y="110">A (300 K; 2,4 L)</text>
+                <text class="chart-dot-label" x="296" y="40">B (450 K; 3,6 L)</text>
+              </svg>
+              <figcaption>Grafik V–T berupa <b>garis lurus melalui titik asal</b>. Perbandingan V/T selalu sama: 2,4/300 = 3,6/450 = 0,008 L/K.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- 4. GAY-LUSSAC -->
+        <article class="theory-panel" id="tpane-gaylussac" data-theory-panel="gaylussac" role="tabpanel" aria-labelledby="ttab-gaylussac" hidden>
+          <div class="theory-grid">
+            <div class="theory-copy">
+              <span class="law-badge accent-coral">Hukum Gay-Lussac · 1802</span>
+              <h3>Pada volume tetap, tekanan sebanding dengan suhu mutlak.</h3>
+              <p>Ban yang sudah panas setelah perjalanan jauh memiliki tekanan lebih tinggi daripada saat dingin. Volume ban dianggap tetap, sementara suhu udara di dalamnya naik sehingga partikel menumbuk dinding lebih sering dan lebih kuat.</p>
+              <div class="formula-card accent-coral"><small>Rumus</small><div class="formula-main"><span class="frac"><span>P₁</span><span>T₁</span></span> = <span class="frac"><span>P₂</span><span>T₂</span></span> <span class="formula-alt">atau P/T = k</span></div></div>
+              <ul class="check-list">
+                <li><b>Syarat:</b> volume (V) dan jumlah gas (n) tetap.</li>
+                <li><b>Hubungan:</b> P berbanding lurus dengan T. Jika T menjadi 2 kali, P menjadi 2 kali.</li>
+                <li><b>Satuan:</b> T wajib dalam kelvin; P boleh atm, kPa, atau Pa asalkan konsisten.</li>
+              </ul>
+              <div class="tip-box"><svg class="icon"><use href="#i-bulb"/></svg><div><b>Jangan tertipu °C:</b> dari 27°C ke 327°C bukan berarti tekanan naik 12 kali. Dalam kelvin: 300 K → 600 K, sehingga tekanan menjadi <b>2 kali</b>.</div></div>
+            </div>
+            <figure class="chart-card accent-coral">
+              <div class="chart-head"><span class="chart-title">Grafik P–T</span><span class="chart-legend"><i></i> P ∝ T</span></div>
+              <svg viewBox="0 0 480 320" role="img" aria-label="Grafik tekanan terhadap suhu mutlak berupa garis lurus melalui titik asal. Titik A pada 300 kelvin dan 2,4 atmosfer, titik B pada 450 kelvin dan 3,6 atmosfer.">
+                <defs><linearGradient id="glArea" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff7e6b" stop-opacity=".02"/><stop offset="1" stop-color="#ff7e6b" stop-opacity=".2"/></linearGradient></defs>
+                <g class="chart-grid-line"><path d="M138.4 28V264M214.8 28V264M291.2 28V264M367.6 28V264M444 28V264M62 205H444M62 146H444M62 87H444M62 28H444"/></g>
+                <path fill="url(#glArea)" d="M62 264L444 28V264Z"/>
+                <path class="chart-axis" d="M62 28V264H444"/>
+                <path class="chart-line" d="M62 264L444 28"/>
+                <g class="chart-dash"><path d="M291.2 122.4V264M62 122.4H291.2M405.8 51.6V264M62 51.6H405.8"/></g>
+                <g class="chart-tick" text-anchor="middle"><text x="138.4" y="284">100</text><text x="214.8" y="284">200</text><text x="291.2" y="284">300</text><text x="367.6" y="284">400</text><text x="444" y="284">500</text></g>
+                <g class="chart-tick" text-anchor="end"><text x="52" y="209">1</text><text x="52" y="150">2</text><text x="52" y="91">3</text><text x="52" y="32">4</text></g>
+                <text class="chart-axis-label" x="16" y="22">P (atm)</text>
+                <text class="chart-axis-label" x="444" y="300" text-anchor="end">T (K)</text>
+                <text class="chart-note" x="76" y="248">titik asal (0 K)</text>
+                <circle class="chart-dot" cx="291.2" cy="122.4" r="5"/><circle class="chart-dot" cx="405.8" cy="51.6" r="5"/>
+                <text class="chart-dot-label" x="192" y="110">A (300 K; 2,4 atm)</text>
+                <text class="chart-dot-label" x="300" y="40">B (450 K; 3,6 atm)</text>
+              </svg>
+              <figcaption>Grafik P–T juga berupa <b>garis lurus melalui titik asal</b>. Perbandingan P/T tetap: 2,4/300 = 3,6/450 = 0,008 atm/K.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- 5. GABUNGAN -->
+        <article class="theory-panel" id="tpane-gabungan" data-theory-panel="gabungan" role="tabpanel" aria-labelledby="ttab-gabungan" hidden>
+          <div class="theory-grid">
+            <div class="theory-copy">
+              <span class="law-badge accent-violet">Hukum Gas Gabungan</span>
+              <h3>Satu rumus untuk tekanan, volume, dan suhu yang berubah sekaligus.</h3>
+              <p>Jika jumlah gas tetap tetapi tekanan, volume, dan suhu berubah bersamaan, kita tidak bisa memakai hukum Boyle, Charles, atau Gay-Lussac satu per satu. Gabungkan ketiganya menjadi satu persamaan.</p>
+              <div class="formula-card accent-violet"><small>Rumus</small><div class="formula-main"><span class="frac"><span>P₁V₁</span><span>T₁</span></span> = <span class="frac"><span>P₂V₂</span><span>T₂</span></span></div><div class="formula-sub">Bentuk lain: P₁V₁T₂ = P₂V₂T₁</div></div>
+              <ul class="check-list">
+                <li><b>Syarat:</b> jumlah gas (n) tetap; gas dianggap ideal.</li>
+                <li><b>Satuan:</b> P dan V harus konsisten di kedua keadaan; T wajib dalam kelvin.</li>
+                <li><b>Turunan:</b> berasal dari PV = nRT karena n dan R tetap, sehingga PV/T = konstan.</li>
+              </ul>
+              <div class="tip-box"><svg class="icon"><use href="#i-bulb"/></svg><div><b>Strategi:</b> tulis besaran yang diketahui, susun ulang rumus untuk besaran yang ditanya, baru masukkan angka—jangan terburu-buru menghitung.</div></div>
+            </div>
+            <figure class="chart-card accent-violet">
+              <div class="chart-head"><span class="chart-title">Perubahan keadaan gas</span><span class="chart-legend"><i></i> n tetap</span></div>
+              <div class="state-flow">
+                <div class="state-card"><span>Keadaan 1</span><div class="state-vars"><b>P₁</b><b>V₁</b><b>T₁</b></div></div>
+                <div class="state-arrow"><svg class="icon"><use href="#i-arrow-right"/></svg><small>n tetap</small></div>
+                <div class="state-card alt"><span>Keadaan 2</span><div class="state-vars"><b>P₂</b><b>V₂</b><b>T₂</b></div></div>
+              </div>
+              <div class="special-cases">
+                <div class="special-case"><b>Boyle</b>T tetap → P₁V₁ = P₂V₂</div>
+                <div class="special-case"><b>Charles</b>P tetap → V₁/T₁ = V₂/T₂</div>
+                <div class="special-case"><b>Gay-Lussac</b>V tetap → P₁/T₁ = P₂/T₂</div>
+              </div>
+              <div class="mini-diagram" aria-hidden="true">
+                <div class="mini-box box-1"><span></span><span></span><span></span><span></span></div>
+                <svg class="icon"><use href="#i-arrow-right"/></svg>
+                <div class="mini-box box-2"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
+              <figcaption>Tiga hukum sebelumnya hanyalah <b>kasus khusus</b> dari hukum gas gabungan. Keadaan 2 bisa berbeda tekanan, volume, dan suhunya sekaligus.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- 6. AVOGADRO & IDEAL -->
+        <article class="theory-panel" id="tpane-ideal" data-theory-panel="ideal" role="tabpanel" aria-labelledby="ttab-ideal" hidden>
+          <div class="theory-grid">
+            <div class="theory-copy">
+              <span class="law-badge accent-teal">Hukum Avogadro · 1811 &amp; Gas Ideal</span>
+              <h3>Volume sebanding jumlah mol, lalu lahirlah PV = nRT.</h3>
+              <p>Avogadro menyatakan bahwa pada suhu dan tekanan yang sama, gas dengan volume sama mengandung jumlah partikel yang sama. Artinya, volume gas berbanding lurus dengan jumlah molnya.</p>
+              <div class="formula-card accent-teal"><small>Hukum Avogadro</small><div class="formula-main"><span class="frac"><span>V₁</span><span>n₁</span></span> = <span class="frac"><span>V₂</span><span>n₂</span></span> <span class="formula-alt">V ∝ n pada T, P tetap</span></div></div>
+              <div class="formula-card accent-teal"><small>Persamaan Gas Ideal</small><div class="formula-main">PV = nRT</div><div class="formula-sub">berlaku untuk gas ideal; R = konstanta gas universal</div></div>
+              <div class="var-chips">
+                <span class="var-chip"><b>P</b>tekanan</span><span class="var-chip"><b>V</b>volume</span><span class="var-chip"><b>n</b>jumlah mol</span><span class="var-chip"><b>R</b>konstanta gas</span><span class="var-chip"><b>T</b>suhu (K)</span>
+              </div>
+              <ul class="check-list">
+                <li><b>Kondisi STP</b> (0°C, 1 atm): 1 mol gas ideal menempati volume ≈ <b>22,4 L</b>.</li>
+                <li><b>Jumlah partikel:</b> 1 mol = 6,022 × 10²³ partikel (bilangan Avogadro).</li>
+                <li><b>Pilih R sesuai satuan:</b> 0,082 untuk atm–L, atau 8,314 untuk Pa–m³.</li>
+              </ul>
+            </div>
+            <figure class="chart-card accent-teal">
+              <div class="chart-head"><span class="chart-title">Grafik V–n</span><span class="chart-legend"><i></i> V ∝ n</span></div>
+              <svg viewBox="0 0 480 320" role="img" aria-label="Grafik volume terhadap jumlah mol berupa garis lurus melalui titik asal. Titik A pada 0,5 mol dan 5 liter, titik B pada 1,5 mol dan 15 liter.">
+                <defs><linearGradient id="avogadroArea" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".02"/><stop offset="1" stop-color="#2dd4bf" stop-opacity=".2"/></linearGradient></defs>
+                <g class="chart-grid-line"><path d="M157.5 28V264M253 28V264M348.5 28V264M444 28V264M62 205H444M62 146H444M62 87H444M62 28H444"/></g>
+                <path fill="url(#avogadroArea)" d="M62 264L444 28V264Z"/>
+                <path class="chart-axis" d="M62 28V264H444"/>
+                <path class="chart-line" d="M62 264L444 28"/>
+                <g class="chart-dash"><path d="M157.5 205V264M62 205H157.5M348.5 87V264M62 87H348.5"/></g>
+                <g class="chart-tick" text-anchor="middle"><text x="157.5" y="284">0,5</text><text x="253" y="284">1,0</text><text x="348.5" y="284">1,5</text><text x="444" y="284">2,0</text></g>
+                <g class="chart-tick" text-anchor="end"><text x="52" y="209">5</text><text x="52" y="150">10</text><text x="52" y="91">15</text><text x="52" y="32">20</text></g>
+                <text class="chart-axis-label" x="16" y="22">V (L)</text>
+                <text class="chart-axis-label" x="444" y="300" text-anchor="end">n (mol)</text>
+                <circle class="chart-dot" cx="157.5" cy="205" r="5"/><circle class="chart-dot" cx="348.5" cy="87" r="5"/>
+                <text class="chart-dot-label" x="168" y="226">A (0,5 mol; 5 L)</text>
+                <text class="chart-dot-label" x="238" y="73">B (1,5 mol; 15 L)</text>
+              </svg>
+              <figcaption>Pada T dan P tetap, grafik V–n berupa <b>garis lurus melalui titik asal</b>. Volume per mol konstan: 5/0,5 = 15/1,5 = 10 L/mol.</figcaption>
+            </figure>
+          </div>
+          <div class="r-grid">
+            <div class="r-card accent-cyan"><div class="r-value">R = <em>0,082</em> L·atm·mol⁻¹·K⁻¹</div><p>Gunakan jika tekanan dalam <b>atm</b> dan volume dalam <b>liter</b>. Nilai lebih teliti: 0,08206.</p></div>
+            <div class="r-card accent-amber"><div class="r-value">R = <em>8,314</em> J·mol⁻¹·K⁻¹</div><p>Gunakan jika tekanan dalam <b>Pa</b> dan volume dalam <b>m³</b>. Ingat: 1 Pa·m³ = 1 J.</p></div>
+            <div class="r-card note accent-teal"><div class="r-value">Mengapa nilainya berbeda?</div><p>Keduanya konstanta yang sama dalam satuan berbeda: 0,08206 × 101.325 ≈ 8,314. Pilih R yang cocok dengan satuanmu!</p></div>
+          </div>
+        </article>
+
+        <!-- 7. IDEAL VS NYATA -->
+        <article class="theory-panel" id="tpane-nyata" data-theory-panel="nyata" role="tabpanel" aria-labelledby="ttab-nyata" hidden>
+          <div class="panel-heading">
+            <p class="eyebrow">MODEL vs KENYATAAN</p>
+            <h3>Gas ideal adalah model; gas nyata punya “kepribadian”.</h3>
+            <p>Persamaan PV = nRT bekerja sangat baik pada tekanan rendah dan suhu tinggi. Namun pada kondisi ekstrem—tekanan tinggi atau suhu rendah—gas nyata mulai menyimpang.</p>
+          </div>
+          <div class="compare-layout">
+            <div>
+              <div class="table-scroll">
+                <table class="data-table compare-table">
+                  <thead><tr><th>Aspek</th><th>Gas ideal</th><th>Gas nyata</th></tr></thead>
+                  <tbody>
+                    <tr><td>Ukuran partikel</td><td>Partikel dianggap titik tanpa volume.</td><td>Partikel memiliki volume tertentu (<i>excluded volume</i>).</td></tr>
+                    <tr><td>Gaya antarmolekul</td><td>Diabaikan; partikel bergerak bebas.</td><td>Ada gaya tarik-menarik dan tolak-menolak.</td></tr>
+                    <tr><td>Tumbukan</td><td>Lenting sempurna, energi kinetik total tetap.</td><td>Dapat kehilangan energi kinetik efektif saat bertumbukan.</td></tr>
+                    <tr><td>Kepatuhan pada PV = nRT</td><td>Berlaku pada semua suhu dan tekanan.</td><td>Menyimpang, terutama pada tekanan tinggi dan suhu rendah.</td></tr>
+                    <tr><td>Dapat mengembun?</td><td>Tidak; tetap berwujud gas.</td><td>Bisa mengembun menjadi cairan jika didinginkan/ditekan.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="table-note">Semakin rendah tekanan dan semakin tinggi suhu (jauh di atas titik didih), gas nyata semakin mendekati perilaku gas ideal.</p>
+            </div>
+            <div class="vdw-card accent-coral">
+              <span class="law-badge accent-coral">Koreksi van der Waals</span>
+              <div class="formula-card accent-coral vdw"><small>Persamaan gas nyata</small><div class="formula-main">(P + <span class="frac"><span>a n²</span><span>V²</span></span>)(V − nb) = nRT</div></div>
+              <ul class="mini-list">
+                <li><b>a</b> — mengoreksi gaya tarik-menarik antarmolekul (menurunkan tekanan efektif).</li>
+                <li><b>b</b> — mengoreksi volume partikel yang tidak dapat ditempati partikel lain.</li>
+                <li>Nilai <b>a</b> dan <b>b</b> khas untuk setiap jenis gas, diperoleh dari eksperimen.</li>
+              </ul>
+              <details class="micro-details">
+                <summary>Mengapa LPG di tabung bisa menjadi cair?</summary>
+                <p>Di dalam tabung, LPG berada pada tekanan tinggi dan suhu ruang—kondisi saat gaya tarik antarmolekul cukup kuat untuk mengembunkan sebagian gas. Model gas ideal tidak dapat menjelaskan perubahan wujud ini, sedangkan persamaan van der Waals dapat.</p>
+              </details>
+            </div>
+          </div>
+          <div class="tip-box"><svg class="icon"><use href="#i-bulb"/></svg><div><b>Intinya:</b> gas ideal adalah penyederhanaan yang sangat berguna untuk perhitungan cepat. Gas nyata adalah kondisi sebenarnya; koreksinya penting pada tekanan tinggi dan suhu rendah, misalnya pada tabung gas bertekanan atau udara yang dicairkan.</div></div>
+        </article>
+      </div>
+
+      <nav class="view-nav" aria-label="Navigasi bagian">
+        <a class="nav-btn" href="#pendahuluan" data-nav="pendahuluan"><svg class="icon"><use href="#i-arrow-left"/></svg><span><small>Sebelumnya</small><b>Pendahuluan</b></span></a>
+        <a class="nav-btn nav-menu" href="#menu" data-nav="menu"><svg class="icon"><use href="#i-home"/></svg><span><small>Kembali ke</small><b>Daftar Isi</b></span></a>
+        <a class="nav-btn nav-next" href="#simulasi" data-nav="simulasi"><span><small>Berikutnya</small><b>Simulasi</b></span><svg class="icon"><use href="#i-arrow-right"/></svg></a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ================= 03 SIMULASI ================= -->
+  <section class="view" id="view-simulasi" data-view="simulasi" hidden>
+    <div class="container">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow"><span class="sec-num">03</span> SIMULASI</p>
+          <h2>Jangan cuma membaca—ubah variabelnya dan amati.</h2>
+          <p class="lede">Tiga cara menjelajahi perilaku gas: lab partikel buatan sendiri, kalkulator gas lima mode, dan simulasi resmi PhET.</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="#menu" data-nav="menu"><svg class="icon"><use href="#i-home"/></svg> Kembali ke Menu</a>
+      </header>
+
+      <div class="tabbar sim-tabs" role="tablist" aria-label="Mode simulasi">
+        <button class="tab active" role="tab" aria-selected="true" id="stab-lab" aria-controls="spane-lab" data-sim-tab="lab"><svg class="icon"><use href="#i-flask"/></svg> Lab Partikel <span class="tab-badge">Karya sendiri</span></button>
+        <button class="tab" role="tab" aria-selected="false" id="stab-kalkulator" aria-controls="spane-kalkulator" data-sim-tab="kalkulator" tabindex="-1"><svg class="icon"><use href="#i-calc"/></svg> Kalkulator Gas</button>
+        <button class="tab" role="tab" aria-selected="false" id="stab-phet" aria-controls="spane-phet" data-sim-tab="phet" tabindex="-1"><svg class="icon"><use href="#i-atom"/></svg> Simulasi PhET</button>
+      </div>
+
+      <div class="sim-panels">
+        <!-- LAB PARTIKEL -->
+        <article class="sim-panel active" id="spane-lab" data-sim-panel="lab" role="tabpanel" aria-labelledby="stab-lab">
+          <div class="howto-strip">
+            <div class="howto-step"><b>1</b><span>Geser slider <b>jumlah partikel, volume, atau suhu</b>.</span></div>
+            <div class="howto-step"><b>2</b><span>Amati <b>kecepatan partikel</b> dan <b>tekanan</b> pada alat ukur.</span></div>
+            <div class="howto-step"><b>3</b><span>Klik tombol <b>Demo hukum</b> untuk melihat hubungan dengan variabel lain dijaga tetap.</span></div>
+          </div>
+
+          <div class="sim-layout">
+            <div class="sim-stage card">
+              <div class="sim-stage-head">
+                <div>
+                  <span class="status-pill" id="simStatus"><i></i> Berjalan</span>
+                  <span class="mode-pill" id="simModeBadge">Eksplorasi bebas</span>
+                </div>
+                <button class="btn btn-ghost btn-sm" id="simResetTop" type="button"><svg class="icon"><use href="#i-reset"/></svg> Reset</button>
+              </div>
+              <div class="sim-readouts">
+                <div class="readout pressure"><small>Tekanan P</small><strong id="simP">1,23</strong><span>atm</span></div>
+                <div class="readout"><small>Volume V</small><strong id="simVOut">20,0</strong><span>L</span></div>
+                <div class="readout"><small>Suhu T</small><strong id="simTOut">300</strong><span>K</span></div>
+                <div class="readout"><small>Jumlah n</small><strong id="simNOut">1,00</strong><span>mol</span></div>
+              </div>
+              <div class="canvas-wrap" id="canvasWrap">
+                <canvas id="gasCanvas" role="img" aria-label="Animasi partikel gas bergerak di dalam silinder tertutup. Piston di kanan dapat bergeser sesuai volume."></canvas>
+              </div>
+              <div class="formula-live" id="simFormula">P = nRT / V</div>
+              <div class="gauge-row">
+                <div class="gauge-label"><span>Tekanan gas</span><b id="simGaugeText">1,23 atm</b></div>
+                <div class="gauge-track" id="simGauge" role="progressbar" aria-label="Tekanan gas dalam atm" aria-valuemin="0" aria-valuemax="15" aria-valuenow="1.23"><span id="simGaugeFill"></span></div>
+                <div class="gauge-scale"><span>0</span><span>5</span><span>10</span><span>15 atm</span></div>
+              </div>
+            </div>
+
+            <aside class="sim-controls card" aria-label="Panel kendali simulasi">
+              <div class="controls-head"><p class="eyebrow">PANEL KENDALI</p><h4>Atur variabel gas</h4></div>
+
+              <div class="slider-group sl-v">
+                <div class="slider-label"><label for="simV">Volume <span>V</span></label><output id="simVLabel" for="simV">20,0 L</output></div>
+                <input type="range" id="simV" min="5" max="40" step="0.5" value="20">
+                <div class="slider-scale"><span>5 L</span><span>40 L</span></div>
+              </div>
+              <div class="slider-group sl-t">
+                <div class="slider-label"><label for="simT">Suhu <span>T</span></label><output id="simTLabel" for="simT">300 K · 27°C</output></div>
+                <input type="range" id="simT" min="150" max="600" step="5" value="300">
+                <div class="slider-scale"><span>150 K</span><span>600 K</span></div>
+              </div>
+              <div class="slider-group sl-n">
+                <div class="slider-label"><label for="simN">Jumlah partikel <span>n</span></label><output id="simNLabel" for="simN">1,00 mol</output></div>
+                <input type="range" id="simN" min="0.2" max="1.5" step="0.05" value="1">
+                <div class="slider-scale"><span>0,2 mol</span><span>1,5 mol</span></div>
+              </div>
+
+              <div class="demo-block">
+                <div class="demo-head"><span>Demo hukum gas</span><small>Otomatis; variabel lain dijaga tetap.</small></div>
+                <div class="demo-grid">
+                  <button class="demo-btn" type="button" data-demo="boyle"><b>Boyle</b><small>T, n tetap · V diubah</small></button>
+                  <button class="demo-btn" type="button" data-demo="charles"><b>Charles</b><small>P, n tetap · T diubah</small></button>
+                  <button class="demo-btn" type="button" data-demo="gaylussac"><b>Gay-Lussac</b><small>V, n tetap · T diubah</small></button>
+                  <button class="demo-btn" type="button" data-demo="avogadro"><b>Avogadro</b><small>T, P tetap · n diubah</small></button>
+                </div>
+              </div>
+
+              <div class="playback-row">
+                <button class="btn btn-primary btn-sm" id="simToggle" type="button"><svg class="icon"><use href="#i-pause"/></svg> <span>Jeda</span></button>
+                <button class="btn btn-ghost btn-sm" id="simReset" type="button"><svg class="icon"><use href="#i-reset"/></svg> Reset</button>
+              </div>
+
+              <div class="obs-box" id="simObsBox">
+                <svg class="icon"><use href="#i-bulb"/></svg>
+                <div><small>Pengamatan</small><p id="simObs" aria-live="polite">Geser slider atau pilih demo. Perhatikan gerak partikel dan perubahan tekanan.</p></div>
+              </div>
+            </aside>
+          </div>
+
+          <div class="finding-head"><p class="eyebrow">HASIL SIMULASI</p><h3>Tiga temuan kunci dari lab partikel</h3></div>
+          <div class="finding-grid">
+            <div class="finding-card accent-coral"><span class="icon-box"><svg class="icon"><use href="#i-thermo"/></svg></span><div><h4>Suhu dinaikkan (V tetap)</h4><p>Partikel bergerak <b>lebih cepat</b>, tumbukan ke dinding lebih sering dan lebih kuat, sehingga <b>tekanan meningkat</b>.</p></div></div>
+            <div class="finding-card accent-amber"><span class="icon-box"><svg class="icon"><use href="#i-volume"/></svg></span><div><h4>Volume diperbesar (T tetap)</h4><p>Ruang gerak partikel <b>lebih luas</b>, tumbukan ke dinding per satuan luas berkurang, sehingga <b>tekanan menurun</b>.</p></div></div>
+            <div class="finding-card accent-teal"><span class="icon-box"><svg class="icon"><use href="#i-moles"/></svg></span><div><h4>Partikel ditambah (T, V tetap)</h4><p>Jumlah partikel <b>lebih banyak</b>, terjadi lebih banyak tumbukan ke dinding, sehingga <b>tekanan meningkat</b>.</p></div></div>
+          </div>
+          <p class="sim-footnote"><svg class="icon"><use href="#i-info"/></svg> Tekanan dihitung dengan <b>P = nRT / V</b>, R = 0,082 L·atm/(mol·K). Partikel pada animasi adalah model visual; kecepatannya dibuat sebanding dengan √T.</p>
+        </article>
+
+        <!-- KALKULATOR GAS -->
+        <article class="sim-panel" id="spane-kalkulator" data-sim-panel="kalkulator" role="tabpanel" aria-labelledby="stab-kalkulator" hidden>
+          <div class="calc-layout">
+            <div class="calc-form card">
+              <p class="eyebrow">KALKULATOR GAS</p>
+              <h3 id="calcTitle">Hukum Boyle</h3>
+              <p class="calc-desc" id="calcDesc">Suhu dan jumlah gas tetap. Tekanan berbanding terbalik dengan volume.</p>
+              <div class="calc-modes" role="group" aria-label="Pilih hukum gas">
+                <button class="calc-mode active" type="button" data-calc-mode="boyle" aria-pressed="true">Boyle</button>
+                <button class="calc-mode" type="button" data-calc-mode="charles" aria-pressed="false">Charles</button>
+                <button class="calc-mode" type="button" data-calc-mode="gaylussac" aria-pressed="false">Gay-Lussac</button>
+                <button class="calc-mode" type="button" data-calc-mode="gabungan" aria-pressed="false">Gabungan</button>
+                <button class="calc-mode" type="button" data-calc-mode="ideal" aria-pressed="false">Gas Ideal</button>
+              </div>
+              <div class="calc-formula" id="calcFormula"></div>
+              <div class="calc-target-row">
+                <label for="calcTarget">Yang dicari</label>
+                <select id="calcTarget" class="select-input"></select>
+              </div>
+              <div class="calc-fields" id="calcFields"></div>
+              <div class="calc-actions">
+                <button class="btn btn-ghost btn-sm" id="calcExample" type="button"><svg class="icon"><use href="#i-reset"/></svg> Isi contoh</button>
+                <button class="btn btn-ghost btn-sm" id="calcClear" type="button">Kosongkan</button>
+                <span class="calc-live-hint"><svg class="icon"><use href="#i-check"/></svg> Hasil dihitung otomatis</span>
+              </div>
+            </div>
+            <div class="calc-result card" id="calcResultCard" aria-live="polite">
+              <p class="eyebrow">HASIL PERHITUNGAN</p>
+              <div class="calc-answer" id="calcAnswer">
+                <small id="calcAnsLabel">P₂</small>
+                <div><strong id="calcAnsValue">6,00</strong><span id="calcAnsUnit">atm</span></div>
+              </div>
+              <div class="calc-steps" id="calcSteps"></div>
+              <div class="calc-note" id="calcNote"></div>
+            </div>
+          </div>
+          <div class="tip-box"><svg class="icon"><use href="#i-bulb"/></svg><div><b>Tips penggunaan:</b> kalkulator ini memakai R = 0,082 L·atm/(mol·K). Untuk hukum Boyle, Charles, Gay-Lussac, dan gabungan, pastikan satuan tekanan dan volume konsisten di kedua keadaan serta suhu dinyatakan dalam kelvin. Tekan <b>Isi contoh</b> untuk melihat alur perhitungan lengkap.</div></div>
+        </article>
+
+        <!-- PHET -->
+        <article class="sim-panel" id="spane-phet" data-sim-panel="phet" role="tabpanel" aria-labelledby="stab-phet" hidden>
+          <div class="phet-card card">
+            <div class="phet-info">
+              <span class="law-badge accent-amber">Simulasi eksternal · University of Colorado Boulder</span>
+              <h3>PhET “Gas Properties”</h3>
+              <p>Pompa molekul gas ke dalam kotak, ubah volume, tambahkan atau keluarkan panas, lalu ukur tekanan dan suhu. Kamu juga bisa membandingkan partikel ringan dan berat serta mengamati difusi.</p>
+              <div class="phet-actions">
+                <a class="btn btn-primary btn-sm" href="https://phet.colorado.edu/in/simulations/gas-properties" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-external"/></svg> Buka di tab baru</a>
+                <button class="btn btn-ghost btn-sm" id="loadPhet" type="button"><svg class="icon"><use href="#i-play"/></svg> Muat di halaman</button>
+              </div>
+              <p class="phet-note"><svg class="icon"><use href="#i-info"/></svg> Jika simulasi tidak muncul karena koneksi internet, gunakan tombol “Buka di tab baru”. Tautan mengarah ke halaman PhET berbahasa Indonesia.</p>
+              <div class="phet-tips">
+                <h4>Cara menjelajah</h4>
+                <ol>
+                  <li>Tambahkan partikel dengan pompa.</li>
+                  <li>Ubah suhu dengan pemanas/pendingin, atau tarik piston untuk mengubah volume.</li>
+                  <li>Amati alat ukur tekanan, termometer, dan grafik yang tersedia.</li>
+                </ol>
+              </div>
+            </div>
+            <div class="phet-frame" id="phetFrameWrap">
+              <div class="phet-placeholder" id="phetPlaceholder">
+                <span class="icon-box accent-amber"><svg class="icon"><use href="#i-atom"/></svg></span>
+                <h4>Simulasi interaktif PhET</h4>
+                <p>Klik <b>Muat Simulasi</b> untuk menyematkan simulasi di halaman ini, atau gunakan tombol <b>Buka di tab baru</b>.</p>
+                <button class="btn btn-primary btn-sm" id="loadPhet2" type="button"><svg class="icon"><use href="#i-play"/></svg> Muat Simulasi</button>
+              </div>
+              <iframe id="phetFrame" title="Simulasi PhET Gas Properties" src="about:blank" data-src="https://phet.colorado.edu/sims/html/gas-properties/latest/gas-properties_all.html" allowfullscreen loading="lazy" hidden></iframe>
+            </div>
+          </div>
+          <div class="howto-grid">
+            <div class="howto-card card accent-amber"><span class="step-num">1</span><h4>Tambahkan partikel</h4><p>Gunakan pompa untuk memasukkan molekul gas ke dalam wadah tertutup.</p></div>
+            <div class="howto-card card accent-coral"><span class="step-num">2</span><h4>Ubah satu variabel</h4><p>Ubah volume atau suhu, lalu lihat apa yang terjadi pada tekanan dan kecepatan partikel.</p></div>
+            <div class="howto-card card accent-teal"><span class="step-num">3</span><h4>Bandingkan hasilnya</h4><p>Cocokkan pengamatanmu dengan hukum Boyle, Charles, Gay-Lussac, dan gas ideal di bagian Teori.</p></div>
+          </div>
+        </article>
+      </div>
+
+      <nav class="view-nav" aria-label="Navigasi bagian">
+        <a class="nav-btn" href="#teori" data-nav="teori"><svg class="icon"><use href="#i-arrow-left"/></svg><span><small>Sebelumnya</small><b>Teori</b></span></a>
+        <a class="nav-btn nav-menu" href="#menu" data-nav="menu"><svg class="icon"><use href="#i-home"/></svg><span><small>Kembali ke</small><b>Daftar Isi</b></span></a>
+        <a class="nav-btn nav-next" href="#contoh" data-nav="contoh"><span><small>Berikutnya</small><b>Contoh Soal</b></span><svg class="icon"><use href="#i-arrow-right"/></svg></a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ================= 04 CONTOH SOAL ================= -->
+  <section class="view" id="view-contoh" data-view="contoh" hidden>
+    <div class="container">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow"><span class="sec-num">04</span> CONTOH SOAL &amp; JAWABAN</p>
+          <h2>Sepuluh soal, satu pola berpikir: diketahui → ditanya → rumus → selesaikan.</h2>
+          <p class="lede">Semua soal dibuat orisinal untuk presentasi ini. Coba kerjakan dulu di buku, lalu klik <b>Lihat Pembahasan</b> untuk memeriksa langkahmu.</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="#menu" data-nav="menu"><svg class="icon"><use href="#i-home"/></svg> Kembali ke Menu</a>
+      </header>
+
+      <div class="example-toolbar card">
+        <div class="filter-pills" id="exampleFilters" role="group" aria-label="Filter jenis soal"></div>
+        <div class="example-progress">
+          <div class="example-progress-text"><span><b id="exampleCount">0</b> dari 10</span> pembahasan dibuka</div>
+          <div class="progress-track"><span id="exampleBar"></span></div>
+        </div>
+      </div>
+
+      <div class="example-list" id="exampleList"></div>
+
+      <div class="cta-strip card">
+        <div><h3>Sudah mencoba kesepuluh soal?</h3><p>Saatnya menguji pemahamanmu tanpa melihat pembahasan—langsung dapat skor dan umpan balik.</p></div>
+        <button class="btn btn-primary" type="button" data-nav="kuis">Lanjut ke Kuis <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+      </div>
+
+      <nav class="view-nav" aria-label="Navigasi bagian">
+        <a class="nav-btn" href="#simulasi" data-nav="simulasi"><svg class="icon"><use href="#i-arrow-left"/></svg><span><small>Sebelumnya</small><b>Simulasi</b></span></a>
+        <a class="nav-btn nav-menu" href="#menu" data-nav="menu"><svg class="icon"><use href="#i-home"/></svg><span><small>Kembali ke</small><b>Daftar Isi</b></span></a>
+        <a class="nav-btn nav-next" href="#kuis" data-nav="kuis"><span><small>Berikutnya</small><b>Kuis</b></span><svg class="icon"><use href="#i-arrow-right"/></svg></a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ================= 05 KUIS ================= -->
+  <section class="view" id="view-kuis" data-view="kuis" hidden>
+    <div class="container container-narrow">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow"><span class="sec-num">05</span> KUIS</p>
+          <h2>Uji pemahamanmu—langsung dapat umpan balik.</h2>
+          <p class="lede">Sembilan pertanyaan campuran konsep dan hitungan. Setiap jawaban langsung diberi penjelasan, lalu skormu muncul di akhir.</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="#menu" data-nav="menu"><svg class="icon"><use href="#i-home"/></svg> Kembali ke Menu</a>
+      </header>
+
+      <div id="quizRoot" class="quiz-root"></div>
+
+      <nav class="view-nav" aria-label="Navigasi bagian">
+        <a class="nav-btn" href="#contoh" data-nav="contoh"><svg class="icon"><use href="#i-arrow-left"/></svg><span><small>Sebelumnya</small><b>Contoh Soal</b></span></a>
+        <a class="nav-btn nav-menu" href="#menu" data-nav="menu"><svg class="icon"><use href="#i-home"/></svg><span><small>Kembali ke</small><b>Daftar Isi</b></span></a>
+        <a class="nav-btn nav-next" href="#kesimpulan" data-nav="kesimpulan"><span><small>Berikutnya</small><b>Kesimpulan</b></span><svg class="icon"><use href="#i-arrow-right"/></svg></a>
+      </nav>
+    </div>
+  </section>
+  <!-- ================= 06 KESIMPULAN ================= -->
+  <section class="view" id="view-kesimpulan" data-view="kesimpulan" hidden>
+    <div class="container">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow"><span class="sec-num">06</span> KESIMPULAN</p>
+          <h2>Dari rumus di atas kertas ke solusi berbasis kode.</h2>
+          <p class="lede">Rangkum kembali hukum-hukum gas, lihat bagaimana konsep ini hidup di dunia Informatika, dan telusuri sumber belajarnya.</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="#menu" data-nav="menu"><svg class="icon"><use href="#i-home"/></svg> Kembali ke Menu</a>
+      </header>
+
+      <div class="block">
+        <div class="block-head">
+          <span class="icon-box accent-cyan"><svg class="icon"><use href="#i-list"/></svg></span>
+          <div><p class="eyebrow">RINGKASAN</p><h3>Tabel hukum-hukum gas</h3></div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table summary-table">
+            <thead><tr><th>Hukum / Konsep</th><th>Kondisi tetap</th><th>Rumus</th><th>Makna singkat</th></tr></thead>
+            <tbody>
+              <tr><td><span class="row-dot" style="--dot:#4ddcf2"></span>Hukum Boyle</td><td>T dan n tetap</td><td class="math-cell">P₁V₁ = P₂V₂</td><td>P berbanding terbalik dengan V.</td></tr>
+              <tr><td><span class="row-dot" style="--dot:#ffc25a"></span>Hukum Charles</td><td>P dan n tetap</td><td class="math-cell">V₁ / T₁ = V₂ / T₂</td><td>V berbanding lurus dengan T.</td></tr>
+              <tr><td><span class="row-dot" style="--dot:#ff7e6b"></span>Hukum Gay-Lussac</td><td>V dan n tetap</td><td class="math-cell">P₁ / T₁ = P₂ / T₂</td><td>P berbanding lurus dengan T.</td></tr>
+              <tr><td><span class="row-dot" style="--dot:#a498ff"></span>Hukum Gas Gabungan</td><td>n tetap</td><td class="math-cell">P₁V₁ / T₁ = P₂V₂ / T₂</td><td>P, V, dan T berubah bersamaan.</td></tr>
+              <tr><td><span class="row-dot" style="--dot:#2dd4bf"></span>Hukum Avogadro</td><td>T dan P tetap</td><td class="math-cell">V₁ / n₁ = V₂ / n₂</td><td>V berbanding lurus dengan n.</td></tr>
+              <tr><td><span class="row-dot" style="--dot:#6aa8ff"></span>Persamaan Gas Ideal</td><td>gas ideal</td><td class="math-cell">PV = nRT</td><td>R = 0,082 L·atm/mol·K = 8,314 J/mol·K.</td></tr>
+              <tr><td><span class="row-dot" style="--dot:#ff7fb2"></span>Gas Nyata (van der Waals)</td><td>koreksi gas nyata</td><td class="math-cell">(P + an²/V²)(V − nb) = nRT</td><td>Memperhitungkan gaya antarmolekul (a) dan volume partikel (b).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tip-box"><svg class="icon"><use href="#i-bulb"/></svg><div><b>Kunci sukses mengerjakan soal gas:</b> (1) ubah suhu ke kelvin, (2) samakan satuan, (3) tentukan besaran yang tetap, (4) pilih hukum yang sesuai, lalu (5) periksa apakah gas dapat dianggap ideal.</div></div>
+      </div>
+
+      <div class="block">
+        <div class="block-head">
+          <span class="icon-box accent-teal"><svg class="icon"><use href="#i-code"/></svg></span>
+          <div><p class="eyebrow">KAITAN DENGAN INFORMATIKA</p><h3>Persamaan gas di dunia kode dan data</h3></div>
+        </div>
+        <div class="info-grid">
+          <article class="info-card accent-cyan">
+            <span class="icon-box"><svg class="icon"><use href="#i-code"/></svg></span>
+            <h4>Aplikasi &amp; kalkulator gas</h4>
+            <p>Halaman ini sendiri adalah contohnya: input pengguna diolah dengan rumus, validasi, dan pemformatan angka sebelum ditampilkan sebagai hasil.</p>
+            <span class="info-tag">HTML · CSS · JavaScript</span>
+          </article>
+          <article class="info-card accent-blue">
+            <span class="icon-box"><svg class="icon"><use href="#i-atom"/></svg></span>
+            <h4>Simulasi &amp; grafika komputer</h4>
+            <p>Lab partikel memakai perhitungan posisi, kecepatan, dan pantulan di dinding. Prinsip serupa dipakai di p5.js, Unity, atau simulasi fisika numerik.</p>
+            <span class="info-tag">Canvas · pemodelan partikel</span>
+          </article>
+          <article class="info-card accent-amber">
+            <span class="icon-box"><svg class="icon"><use href="#i-cpu"/></svg></span>
+            <h4>Sensor IoT &amp; keselamatan</h4>
+            <p>Sensor tekanan dan suhu pada ban, tabung LPG, atau ruang penyimpanan mengirim data ke mikrokontroler. Program memberi peringatan saat tekanan melewati batas aman.</p>
+            <span class="info-tag">Mikrokontroler · dashboard</span>
+          </article>
+          <article class="info-card accent-teal">
+            <span class="icon-box"><svg class="icon"><use href="#i-cloud"/></svg></span>
+            <h4>Prakiraan cuaca &amp; iklim</h4>
+            <p>Model atmosfer numerik memakai hukum gas dan termodinamika untuk menghitung tekanan, kerapatan udara, angin, dan perubahan cuaca di superkomputer.</p>
+            <span class="info-tag">Komputasi ilmiah</span>
+          </article>
+          <article class="info-card accent-coral">
+            <span class="icon-box"><svg class="icon"><use href="#i-gamepad"/></svg></span>
+            <h4>Physics engine dalam game</h4>
+            <p>Simulasi balon, ban, tembakan uap, atau ledakan memakai aproksimasi gas dan fluida agar gerakan objek terasa realistis tanpa menghitung setiap molekul.</p>
+            <span class="info-tag">Game development</span>
+          </article>
+          <article class="info-card accent-violet">
+            <span class="icon-box"><svg class="icon"><use href="#i-chart"/></svg></span>
+            <h4>Data science &amp; machine learning</h4>
+            <p>Data sensor tekanan dan suhu dapat diolah untuk mendeteksi kebocoran, memprediksi konsumsi gas, atau mengoptimalkan jadwal perawatan alat.</p>
+            <span class="info-tag">Analitik data · prediksi</span>
+          </article>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-head">
+          <span class="icon-box accent-violet"><svg class="icon"><use href="#i-book"/></svg></span>
+          <div><p class="eyebrow">DAFTAR PUSTAKA</p><h3>Sumber belajar dan rujukan</h3></div>
+        </div>
+        <ol class="ref-list">
+          <li>Halliday, D., Resnick, R., &amp; Walker, J. (2014). <i>Fundamentals of Physics</i> (10th ed.). Wiley.</li>
+          <li>Young, H. D., &amp; Freedman, R. A. (2020). <i>University Physics with Modern Physics</i> (15th ed.). Pearson.</li>
+          <li>Serway, R. A., &amp; Jewett, J. W. (2019). <i>Physics for Scientists and Engineers with Modern Physics</i> (10th ed.). Cengage Learning.</li>
+          <li>Chang, R., &amp; Goldsby, K. A. (2016). <i>Chemistry</i> (12th ed.). McGraw-Hill Education.</li>
+          <li>Flowers, P., Theopold, K., Langley, R., &amp; Robinson, W. R. (2019). <i>Chemistry 2e</i>. OpenStax. <a href="https://openstax.org/details/books/chemistry-2e" target="_blank" rel="noopener noreferrer">https://openstax.org/details/books/chemistry-2e <svg class="icon"><use href="#i-external"/></svg></a></li>
+          <li>PhET Interactive Simulations, University of Colorado Boulder. (n.d.). <i>Gas Properties</i>. <a href="https://phet.colorado.edu/in/simulations/gas-properties" target="_blank" rel="noopener noreferrer">https://phet.colorado.edu/in/simulations/gas-properties <svg class="icon"><use href="#i-external"/></svg></a></li>
+        </ol>
+        <p class="table-note">Grafik dan ilustrasi dibuat sendiri menggunakan SVG/CSS. Simulasi PhET adalah karya University of Colorado Boulder dan digunakan melalui tautan resmi.</p>
+      </div>
+
+      <div class="thanks-card card">
+        <div class="thanks-copy">
+          <p class="eyebrow">PENUTUP</p>
+          <h3>Terima kasih!</h3>
+          <p>Semoga setelah mencoba simulasi, membedah sepuluh soal, dan mengerjakan kuis, persamaan gas tidak lagi terasa seperti kumpulan rumus—melainkan cara membaca cara kerja alam.</p>
+          <div class="thanks-id">
+            <div><small>Disusun oleh</small><strong data-profile="nama">Muhammad Fathurrahmansyah</strong></div>
+            <div><small>NPM</small><strong data-profile="nim">50426617</strong></div>
+            <div><small>Kelas</small><strong data-profile="kelas">1IA01</strong></div>
+          </div>
+        </div>
+        <div class="thanks-actions">
+          <button class="btn btn-primary" type="button" data-nav="menu"><svg class="icon"><use href="#i-home"/></svg> Kembali ke Menu</button>
+          <button class="btn btn-ghost" type="button" data-nav="kuis" data-reset-quiz><svg class="icon"><use href="#i-reset"/></svg> Ulangi Kuis</button>
+        </div>
+      </div>
+
+      <nav class="view-nav" aria-label="Navigasi bagian">
+        <a class="nav-btn" href="#kuis" data-nav="kuis"><svg class="icon"><use href="#i-arrow-left"/></svg><span><small>Sebelumnya</small><b>Kuis</b></span></a>
+        <a class="nav-btn nav-menu" href="#menu" data-nav="menu"><svg class="icon"><use href="#i-home"/></svg><span><small>Kembali ke</small><b>Daftar Isi</b></span></a>
+        <a class="nav-btn nav-next" href="#menu" data-nav="menu"><span><small>Selesai</small><b>Menu Utama</b></span><svg class="icon"><use href="#i-arrow-right"/></svg></a>
+      </nav>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
